@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Grocery Price Comparison App</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f7f7f7;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background: #2e7d32;
+  color: white;
+  padding: 15px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.container {
+  padding: 15px;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  background: #2e7d32;
+  color: white;
+  cursor: pointer;
+}
+
+.card {
+  background: white;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.price {
+  font-weight: bold;
+  color: #2e7d32;
+}
+
+.small {
+  color: gray;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>🛒 Grocery Price Comparison</header>
+
+<div class="container">
+
+  <input type="text" id="searchBox" placeholder="Search grocery item (Rice, Oil, Milk)">
+  <button onclick="searchItem()">Compare Prices</button>
+
+  <div id="results"></div>
+
+  <h3>🧾 Shopping List</h3>
+  <div id="cart"></div>
+
+  <h3>💰 Total Estimate</h3>
+  <div id="total" class="card">₹0</div>
+
+</div>
+
+<script>
+const groceryData = [
+  { name: "Rice 5kg", store: "DMart", price: 245 },
+  { name: "Rice 5kg", store: "Reliance", price: 265 },
+  { name: "Rice 5kg", store: "Blinkit", price: 280 },
+
+  { name: "Sunflower Oil 1L", store: "DMart", price: 135 },
+  { name: "Sunflower Oil 1L", store: "Reliance", price: 150 },
+  { name: "Sunflower Oil 1L", store: "Blinkit", price: 160 },
+
+  { name: "Milk 1L", store: "DMart", price: 52 },
+  { name: "Milk 1L", store: "Reliance", price: 55 },
+  { name: "Milk 1L", store: "Blinkit", price: 60 },
+
+  { name: "Sugar 1kg", store: "DMart", price: 45 },
+  { name: "Sugar 1kg", store: "Reliance", price: 50 },
+  { name: "Sugar 1kg", store: "Blinkit", price: 55 }
+];
+
+let cart = [];
+
+function searchItem() {
+  const query = document.getElementById("searchBox").value.toLowerCase();
+  const results = groceryData.filter(item =>
+    item.name.toLowerCase().includes(query)
+  );
+
+  const grouped = {};
+  results.forEach(item => {
+    if (!grouped[item.name]) grouped[item.name] = [];
+    grouped[item.name].push(item);
+  });
+
+  let output = "";
+  Object.keys(grouped).forEach(product => {
+    const prices = grouped[product].sort((a, b) => a.price - b.price);
+    output += `<div class="card">
+      <strong>${product}</strong><br>`;
+    prices.forEach(p => {
+      output += `
+        <div>${p.store}: ₹${p.price}
+        <button onclick="addToCart('${p.name}', ${p.price})">Add</button>
+        </div>`;
+    });
+    output += `</div>`;
+  });
+
+  document.getElementById("results").innerHTML = output || "No product found.";
+}
+
+function addToCart(name, price) {
+  cart.push({ name, price });
+  updateCart();
+}
+
+function updateCart() {
+  let html = "";
+  let total = 0;
+
+  cart.forEach(item => {
+    total += item.price;
+    html += `<div class="card">
+      ${item.name} — <span class="price">₹${item.price}</span>
+    </div>`;
+  });
+
+  document.getElementById("cart").innerHTML = html || "No items added.";
+  document.getElementById("total").innerText = "₹" + total;
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
+<h1>🛒 Grocery Price Comparison App</h1>
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Grocery Price Comparison App</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  margin: 0;
+}
+
+header {
+  background: #2e7d32;
+  color: white;
+  padding: 16px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.container {
+  padding: 15px;
+  max-width: 900px;
+  margin: auto;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #2e7d32;
+  color: white;
+  cursor: pointer;
+  margin-top: 6px;
+}
+
+.card {
+  background: white;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.price {
+  font-weight: bold;
+  color: #2e7d32;
+}
+
+.small {
+  font-size: 13px;
+  color: gray;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.qty-btn {
+  background: #ddd;
+  color: black;
+  padding: 4px 8px;
+  border-radius: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<header>🛒 Grocery Price Comparison</header>
+
+<div class="container">
+
+<input type="text" id="searchBox" placeholder="Search item (Rice, Oil, Milk)">
+<button onclick="searchItem()">Compare Prices</button>
+
+<div id="results"></div>
+
+<h3>🧾 Shopping Cart</h3>
+<div id="cart"></div>
+
+<h3>💰 Cost Summary</h3>
+<div id="summary" class="card">
+Subtotal: ₹0 <br>
+Estimated Savings: ₹0 <br>
+<strong>Total Payable: ₹0</strong>
+</div>
+
+</div>
+
+<script>
+const groceryData = [
+  { name: "Rice 5kg", store: "DMart", price: 245 },
+  { name: "Rice 5kg", store: "Reliance", price: 265 },
+  { name: "Rice 5kg", store: "Blinkit", price: 280 },
+
+  { name: "Sunflower Oil 1L", store: "DMart", price: 135 },
+  { name: "Sunflower Oil 1L", store: "Reliance", price: 150 },
+  { name: "Sunflower Oil 1L", store: "Blinkit", price: 160 },
+
+  { name: "Milk 1L", store: "DMart", price: 52 },
+  { name: "Milk 1L", store: "Reliance", price: 55 },
+  { name: "Milk 1L", store: "Blinkit", price: 60 },
+
+  { name: "Sugar 1kg", store: "DMart", price: 45 },
+  { name: "Sugar 1kg", store: "Reliance", price: 50 },
+  { name: "Sugar 1kg", store: "Blinkit", price: 55 }
+];
+
+let cart = [];
+
+function searchItem() {
+  const query = document.getElementById("searchBox").value.toLowerCase();
+  const results = groceryData.filter(item =>
+    item.name.toLowerCase().includes(query)
+  );
+
+  const grouped = {};
+  results.forEach(item => {
+    if (!grouped[item.name]) grouped[item.name] = [];
+    grouped[item.name].push(item);
+  });
+
+  let output = "";
+  Object.keys(grouped).forEach(product => {
+    const prices = grouped[product].sort((a, b) => a.price - b.price);
+    output += `<div class="card">
+      <strong>${product}</strong><br>`;
+    prices.forEach(p => {
+      output += `
+        <div class="row">
+          <span>${p.store}: ₹${p.price}</span>
+          <button onclick="addToCart('${p.name}', ${p.price})">Add</button>
+        </div>`;
+    });
+    output += `</div>`;
+  });
+
+  document.getElementById("results").innerHTML = output || "No product found.";
+}
+
+function addToCart(name, price) {
+  const existing = cart.find(item => item.name === name);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ name, price, qty: 1 });
+  }
+  updateCart();
+}
+
+function updateCart() {
+  let html = "";
+  let subtotal = 0;
+  let savings = 0;
+
+  cart.forEach((item, index) => {
+    const cheapest = Math.min(...groceryData.filter(p => p.name === item.name).map(p => p.price));
+    savings += (item.price - cheapest) * item.qty;
+    subtotal += item.price * item.qty;
+
+    html += `
+      <div class="card">
+        <strong>${item.name}</strong><br>
+        <div class="row">
+          Price: ₹<input type="number" value="${item.price}" 
+          onchange="editPrice(${index}, this.value)" style="width:80px;">
+          <div>
+            <button class="qty-btn" onclick="changeQty(${index}, -1)">-</button>
+            ${item.qty}
+            <button class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
+          </div>
+          <button onclick="removeItem(${index})">Remove</button>
+        </div>
+        <div class="small">Item Total: ₹${item.price * item.qty}</div>
+      </div>
+    `;
+  });
+
+  document.getElementById("cart").innerHTML = html || "No items added.";
+
+  const total = subtotal;
+
+  document.getElementById("summary").innerHTML = `
+    Subtotal: ₹${subtotal} <br>
+    Estimated Savings: ₹${savings > 0 ? savings : 0} 
+    <strong>Total Payable: ₹${total}</strong>
+  `;
+}
+
+function changeQty(index, change) {
+  cart[index].qty += change;
+  if (cart[index].qty <= 0) cart.splice(index, 1);
+  updateCart();
+}
+
+function removeItem(index) {
+  cart.splice(index, 1);
+  updateCart();
+}
+
+function editPrice(index, newPrice) {
+  cart[index].price = Number(newPrice);
+  updateCart();
+}
+</script>
+
+</body>
+</html>
